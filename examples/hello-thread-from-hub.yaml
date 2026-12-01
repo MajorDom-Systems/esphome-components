@@ -8,7 +8,7 @@ esp32:
     type: esp-idf
 
 packages:
-  majordom-network: !include ../packages/thread-from-hub.yaml
+  thread-from-hub: !include ../packages/thread-from-hub.yaml
 
 switch:
   - platform: template
