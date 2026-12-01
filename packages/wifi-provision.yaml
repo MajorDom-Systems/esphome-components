@@ -1,0 +1,31 @@
+# The network part of a MajorDom device on Wi-Fi: the Hub or the app hands it the Wi-Fi network over Bluetooth, the Hub sets its API
+# key. Any ESP32, ESP-IDF framework. Build with the device's setup code (esphome -s setup_code XXXX-XXXX run ...), or without one.
+#
+#   packages:
+#     wifi-provision: github://MajorDom-Systems/esphome-components/packages/wifi-provision.yaml@develop
+substitutions:
+  setup_code: ""  # no -s setup_code: no code, and any Hub in Bluetooth range can set the device up
+
+external_components:
+  - source: github://MajorDom-Systems/esphome-components@develop
+
+logger:
+
+api:
+  encryption: {}  # no key: the Hub sets one when it pairs
+
+wifi:  # no networks: they come over Bluetooth
+
+esp32_improv:
+  authorizer: none
+  setup_code: ${setup_code}
+
+esp32_ble:  # the Wi-Fi password crosses only an encrypted link
+  auth_req_mode: sc_only
+  min_key_size: 16
+  max_key_size: 16
+
+ble_link_security:
+  characteristics:
+    - service: 00467768-6228-2272-4663-277478268000  # Improv
+      characteristic: 00467768-6228-2272-4663-277478268003  # carries the Wi-Fi password

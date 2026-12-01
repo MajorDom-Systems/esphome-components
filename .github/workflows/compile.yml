@@ -44,3 +44,31 @@ jobs:
 
       - name: Compile
         run: esphome -s authorizer ${{ matrix.authorizer }} compile examples/${{ matrix.example }}.yaml
+
+  packages:
+    name: network packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ESPHome
+        run: pip install --prefer-binary -r requirements.txt
+
+      - name: Validate
+        # against this checkout's components, not the published develop; a random code: the component refuses easy ones
+        run: |
+          sed -i 's#source: github://MajorDom-Systems/esphome-components@develop#source: {type: local, path: ../components}#' packages/*.yaml
+          code=$(python3 -c "import secrets; c = f'{secrets.randbelow(10**8):08d}'; print(c[:4] + '-' + c[4:])")
+          main=examples/.esphome/build/hello-majordom/src/main.cpp
+          for example in hello-wifi-provision hello-thread-provision; do
+            # the code given on the command line reaches the firmware, and without one there is none
+            esphome -s setup_code "$code" compile --only-generate "examples/$example.yaml" > /dev/null
+            grep -q 'set_setup_code(' "$main"
+            esphome compile --only-generate "examples/$example.yaml" > /dev/null
+            ! grep -q 'set_setup_code(' "$main"
+          done

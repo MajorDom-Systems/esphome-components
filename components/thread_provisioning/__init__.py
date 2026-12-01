@@ -63,7 +63,7 @@ async def to_code(config):
     cg.add(var.set_authorized_duration(config[CONF_AUTHORIZED_DURATION]))
     cg.add(var.set_attach_timeout(config[CONF_ATTACH_TIMEOUT]))
     cg.add(var.set_require_encryption(config[CONF_REQUIRE_ENCRYPTION]))
-    if setup_code.CONF_SETUP_CODE in config:
+    if config.get(setup_code.CONF_SETUP_CODE) is not None:
         cg.add(var.set_setup_code(*setup_code.verifier_args(config[setup_code.CONF_SETUP_CODE])))
     if config.get(CONF_AUTHORIZER) is not None:
         cg.add(var.set_authorizer(await cg.get_variable(config[CONF_AUTHORIZER])))

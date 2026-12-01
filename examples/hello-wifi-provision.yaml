@@ -1,0 +1,20 @@
+# Hello world on the wifi-provision package. Validate: esphome -s setup_code <code> config examples/hello-wifi-provision.yaml
+esphome:
+  name: hello-majordom
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+packages:
+  wifi-provision: !include ../packages/wifi-provision.yaml
+
+switch:
+  - platform: template
+    name: "Hello Switch"
+    optimistic: true
+
+button:
+  - platform: factory_reset
+    name: "Factory Reset"

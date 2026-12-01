@@ -18,4 +18,6 @@
 
 - `thread_provisioning`: gives a Thread node its network over BLE at runtime, so it ships without one.
 
+The network part of a MajorDom device, ready to include, is in `packages/`: `wifi-provision.yaml` and `thread-provision.yaml`.
+
 Documentation: **[docs.majordom.io/esphome-components](https://docs.majordom.io/esphome-components/)**.
