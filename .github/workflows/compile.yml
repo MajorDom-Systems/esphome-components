@@ -44,3 +44,25 @@ jobs:
 
       - name: Compile
         run: esphome -s authorizer ${{ matrix.authorizer }} compile examples/${{ matrix.example }}.yaml
+
+  packages:
+    name: network packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ESPHome
+        run: pip install --prefer-binary -r requirements.txt
+
+      - name: Validate
+        # a random code: the component refuses the easy ones
+        run: |
+          code=$(python3 -c "import secrets; c = f'{secrets.randbelow(10**8):08d}'; print(c[:4] + '-' + c[4:])")
+          for example in hello-wifi-from-hub hello-thread-from-hub; do
+            esphome -s setup_code "$code" config "examples/$example.yaml" > /dev/null
+          done

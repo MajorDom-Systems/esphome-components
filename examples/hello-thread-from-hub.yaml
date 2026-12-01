@@ -1,0 +1,20 @@
+# Hello world on the thread-from-hub package. Validate: esphome -s setup_code <code> config examples/hello-thread-from-hub.yaml
+esphome:
+  name: hello-majordom
+
+esp32:
+  board: esp32-c6-devkitc-1
+  framework:
+    type: esp-idf
+
+packages:
+  majordom-network: !include ../packages/thread-from-hub.yaml
+
+switch:
+  - platform: template
+    name: "Hello Switch"
+    optimistic: true
+
+button:
+  - platform: factory_reset
+    name: "Factory Reset"
