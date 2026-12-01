@@ -132,7 +132,7 @@ async def to_code(config: ConfigType) -> None:
         activator = await cg.get_variable(config[CONF_AUTHORIZER])
         cg.add(var.set_authorizer(activator))
 
-    if setup_code.CONF_SETUP_CODE in config:
+    if config.get(setup_code.CONF_SETUP_CODE) is not None:
         cg.add(var.set_setup_code(*setup_code.verifier_args(config[setup_code.CONF_SETUP_CODE])))
 
     if CONF_STATUS_INDICATOR in config:

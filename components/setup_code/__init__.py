@@ -23,8 +23,11 @@ ITERATIONS = 10000  # PBKDF2: the client pays it once per handshake, the device 
 FORBIDDEN = {int(str(digit) * 8) for digit in range(10)} | {12345678, 87654321}
 
 
-def validate_code(value) -> int:
+def validate_code(value) -> int | None:
+    """The code as a number; an empty one is no code, so a package can default it to `""`."""
     digits = cv.string_strict(value).replace("-", "").replace(" ", "")
+    if not digits:
+        return None
     if len(digits) != 8 or not digits.isdecimal():
         raise cv.Invalid("A setup code is 8 digits, e.g. 1234-5678")
     if int(digits) in FORBIDDEN:

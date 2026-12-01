@@ -60,9 +60,15 @@ jobs:
         run: pip install --prefer-binary -r requirements.txt
 
       - name: Validate
-        # a random code: the component refuses the easy ones
+        # against this checkout's components, not the published develop; a random code: the component refuses easy ones
         run: |
+          sed -i 's#source: github://MajorDom-Systems/esphome-components@develop#source: {type: local, path: ../components}#' packages/*.yaml
           code=$(python3 -c "import secrets; c = f'{secrets.randbelow(10**8):08d}'; print(c[:4] + '-' + c[4:])")
+          main=examples/.esphome/build/hello-majordom/src/main.cpp
           for example in hello-wifi-from-hub hello-thread-from-hub; do
-            esphome -s setup_code "$code" config "examples/$example.yaml" > /dev/null
+            # the code given on the command line reaches the firmware, and without one there is none
+            esphome -s setup_code "$code" compile --only-generate "examples/$example.yaml" > /dev/null
+            grep -q 'set_setup_code(' "$main"
+            esphome compile --only-generate "examples/$example.yaml" > /dev/null
+            ! grep -q 'set_setup_code(' "$main"
           done

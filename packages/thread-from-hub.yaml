@@ -1,8 +1,14 @@
 # The network part of a MajorDom device on Thread: the Hub hands it the Thread network over Bluetooth, then sets its API
-# key. ESP32-C6, C5 or H2, ESP-IDF framework. Build with the device's setup code: esphome -s setup_code XXXX-XXXX run ...
+# key. ESP32-C6, C5 or H2, ESP-IDF framework. Build with the device's setup code (esphome -s setup_code XXXX-XXXX run ...), or without one.
 #
 #   packages:
-#     majordom-network: github://MajorDom-Systems/esphome-components/packages/thread-from-hub.yaml@develop
+#     majordom:
+#       url: https://github.com/MajorDom-Systems/esphome-components
+#       ref: develop
+#       files: [packages/thread-from-hub.yaml]
+substitutions:
+  setup_code: ""  # no -s setup_code: no code, and any Hub in Bluetooth range can set the device up
+
 external_components:
   - source: github://MajorDom-Systems/esphome-components@develop
 
