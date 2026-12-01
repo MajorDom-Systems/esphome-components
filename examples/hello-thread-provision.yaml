@@ -1,4 +1,4 @@
-# Hello world on the thread-from-hub package. Validate: esphome -s setup_code <code> config examples/hello-thread-from-hub.yaml
+# Hello world on the thread-provision package. Validate: esphome -s setup_code <code> config examples/hello-thread-provision.yaml
 esphome:
   name: hello-majordom
 
@@ -8,7 +8,7 @@ esp32:
     type: esp-idf
 
 packages:
-  thread-from-hub: !include ../packages/thread-from-hub.yaml
+  thread-provision: !include ../packages/thread-provision.yaml
 
 switch:
   - platform: template

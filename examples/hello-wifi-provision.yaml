@@ -1,4 +1,4 @@
-# Hello world on the wifi-from-hub package. Validate: esphome -s setup_code <code> config examples/hello-wifi-from-hub.yaml
+# Hello world on the wifi-provision package. Validate: esphome -s setup_code <code> config examples/hello-wifi-provision.yaml
 esphome:
   name: hello-majordom
 
@@ -8,7 +8,7 @@ esp32:
     type: esp-idf
 
 packages:
-  wifi-from-hub: !include ../packages/wifi-from-hub.yaml
+  wifi-provision: !include ../packages/wifi-provision.yaml
 
 switch:
   - platform: template
