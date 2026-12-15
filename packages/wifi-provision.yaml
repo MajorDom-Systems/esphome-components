@@ -2,12 +2,12 @@
 # key. Any ESP32, ESP-IDF framework. Build with the device's setup code (esphome -s setup_code XXXX-XXXX run ...), or without one.
 #
 #   packages:
-#     wifi-provision: github://MajorDom-Systems/esphome-components/packages/wifi-provision.yaml@develop
+#     wifi-provision: github://MajorDom-Systems/esphome-components/packages/wifi-provision.yaml@master
 substitutions:
   setup_code: ""  # no -s setup_code: no code, and any Hub in Bluetooth range can set the device up
 
 external_components:
-  - source: github://MajorDom-Systems/esphome-components@develop
+  - source: github://MajorDom-Systems/esphome-components@master
 
 logger:
 

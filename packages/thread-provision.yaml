@@ -2,12 +2,12 @@
 # key. ESP32-C6, C5 or H2, ESP-IDF framework. Build with the device's setup code (esphome -s setup_code XXXX-XXXX run ...), or without one.
 #
 #   packages:
-#     thread-provision: github://MajorDom-Systems/esphome-components/packages/thread-provision.yaml@develop
+#     thread-provision: github://MajorDom-Systems/esphome-components/packages/thread-provision.yaml@master
 substitutions:
   setup_code: ""  # no -s setup_code: no code, and any Hub in Bluetooth range can set the device up
 
 external_components:
-  - source: github://MajorDom-Systems/esphome-components@develop
+  - source: github://MajorDom-Systems/esphome-components@master
 
 logger:
 
